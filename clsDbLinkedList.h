@@ -4,17 +4,11 @@
 template <class T>
 class clsDbLinkedList {
 
-public:
-
+private:
     class Node {
-
-
     public:
-
         Node* Prev;
-
         T Value;
-
         Node* Next;
 
         Node() {
@@ -23,15 +17,10 @@ public:
         }
     };
 
-
-
-private:
-
     Node* Head = nullptr;
-
     short _Size = 0;
 
-private:
+public:
     ~clsDbLinkedList() {
         Clear();
     }
@@ -41,8 +30,6 @@ private:
     }
 
     void AddAtBeginning(T item) {
-
-
         Node* NewNode = new Node;
         NewNode->Value = item;
 
@@ -59,7 +46,6 @@ private:
     }
 
     void AddAtEnd(T item) {
-
         if (IsEmpty()) {
             AddAtBeginning(item);
             return;
@@ -79,7 +65,6 @@ private:
     }
 
     void AddAfter(T item, T NewItem) {
-
         Node* itemNode = Find(item);
 
         if (itemNode != nullptr) {
@@ -101,17 +86,27 @@ private:
     }
 
     bool InsertAfter(short index, T NewValue) {
-
         Node* current = GetNode(index);
+
         if (current == nullptr)
             return false;
 
-        AddAfter(current->Value, NewValue);
+        Node* NewNode = new Node;
+        NewNode->Value = NewValue;
+
+        NewNode->Next = current->Next;
+        NewNode->Prev = current;
+
+        if (current->Next != nullptr)
+            current->Next->Prev = NewNode;
+
+        current->Next = NewNode;
+
+        _Size++;
         return true;
     }
 
     void AddBefore(T item, T NewItem) {
-
         Node* itemNode = Find(item);
 
         if (itemNode != nullptr) {
@@ -136,7 +131,6 @@ private:
     }
 
     void DeleteBeginning() {
-
         if (IsEmpty())
             return;
 
@@ -151,7 +145,6 @@ private:
     }
 
     void DeleteEnd() {
-
         if (IsEmpty())
             return;
 
@@ -170,7 +163,6 @@ private:
     }
 
     void DeleteItem(T item) {
-
         Node* itemNode = Find(item);
 
         if (itemNode != nullptr) {
@@ -195,7 +187,6 @@ private:
     }
 
     void PrintList() const {
-
         Node* temp = Head;
 
         while (temp != nullptr) {
@@ -206,22 +197,7 @@ private:
         std::cout << std::endl;
     }
 
-    Node* Find(T item) const {
-
-        Node* temp = Head;
-
-        while (temp != nullptr) {
-            if (temp->Value == item)
-                return temp;
-
-            temp = temp->Next;
-        }
-
-        return nullptr;
-    }
-
-    short Size() const {
-
+     short Size() const {
         return _Size;
     }
 
@@ -231,7 +207,6 @@ private:
     }
 
     void Reverse() {
-
         if (IsEmpty())
             return;
 
@@ -247,6 +222,36 @@ private:
 
         if (temp != nullptr)
             Head = temp->Prev;
+    }
+
+     T GetItem(short index) const {
+        Node* current = GetNode(index);
+        if (current == nullptr)
+            return T(); // Default value
+        return current->Value;
+    }
+
+    bool UpdateItem(short index, T NewValue) {
+        Node* current = GetNode(index);
+        if (current == nullptr)
+            return false;
+
+        current->Value = NewValue;
+        return true;
+    }
+
+private:
+    Node* Find(T item) const {
+        Node* temp = Head;
+
+        while (temp != nullptr) {
+            if (temp->Value == item)
+                return temp;
+
+            temp = temp->Next;
+        }
+
+        return nullptr;
     }
 
     Node* GetNode(short index) const {
@@ -267,22 +272,4 @@ private:
 
         return nullptr;
     }
-
-    T GetItem(short index) const {
-
-        Node* current = GetNode(index);
-        if (current == nullptr)
-            return T(); // Default value
-        return current->Value;
-    }
-
-    bool UpdateItem(short index, T NewValue) {
-
-        Node* current = GetNode(index);
-        if (current == nullptr)
-            return false;
-
-        current->Value = NewValue;
-        return true;
-    }
-};
+};
