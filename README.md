@@ -1,4 +1,4 @@
-# CXX Foundations
+# cpp-DS
 
 A small, header-only C++ project containing a generic doubly linked list,
 stack, and queue. The stack and queue are composed from the linked list; this
